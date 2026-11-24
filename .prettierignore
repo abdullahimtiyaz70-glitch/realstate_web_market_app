@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+public/images/
+output/
+AGENTS.md
+package-lock.json
+
+.playwright-cli/
