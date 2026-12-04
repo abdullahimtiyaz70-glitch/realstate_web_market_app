@@ -1,6 +1,6 @@
 # EstateHub
 
-A complete, locally runnable real estate marketplace based on the supplied **EstateHub — A Smart Property Search and Listing Platform** case study. Built with React 19, TypeScript, React Router, Express 5, Zod, and SQLite (`better-sqlite3`).
+An educational real-estate marketplace based on the supplied **EstateHub — A Smart Property Search and Listing Platform** case study. Built with React 19, TypeScript, React Router, Express 5, Zod, and SQLite (`better-sqlite3`).
 
 ## Run locally
 
@@ -40,26 +40,24 @@ Public registration supports seeker and provider accounts. Administrator privile
 | Command                | Purpose                                                                      |
 | ---------------------- | ---------------------------------------------------------------------------- |
 | `npm run dev`          | Express API and Vite development interface on port 5180                      |
-| `npm run build`        | Type-check client/server/tests and compile frontend to `dist/`               |
+| `npm run build`        | Type-check client/server and compile frontend to `dist/`                     |
 | `npm start`            | Serve compiled frontend and API together; run the build first                |
 | `npm run seed`         | Initialise demo data without overwriting edits or restoring deleted listings |
-| `npm test`             | Run isolated API and database tests with Vitest                              |
 | `npm run lint`         | Check TypeScript/React source with ESLint                                    |
 | `npm run format`       | Format source and documentation with Prettier                                |
 | `npm run format:check` | Check formatting without changes                                             |
-| `npm run check`        | Lint, test, and build                                                        |
+| `npm run check`        | Lint and build                                                               |
 
-The repository's agent instructions require the `rtk` command prefix; for example, `rtk npm test` or `rtk proxy npm run dev`.
+Automated API tests are not included in this checkout yet. The `check` command runs linting and a production build.
 
 ## Project layout
 
 ```text
 client/                React pages, shared UI, account/store context, styles
 server/                Express routes, security helpers, SQLite schema and seed
-tests/                 API permissions/workflow tests and seed/persistence tests
 public/images/         Bundled illustrative property photography
 docs/                  Requirements mapping, API reference, asset credits
-.github/workflows/     Automated lint/test/build/format checks
+.github/workflows/     Automated lint/build/format checks
 data/                  Generated SQLite database (ignored)
 dist/                  Generated frontend build (ignored)
 ```
