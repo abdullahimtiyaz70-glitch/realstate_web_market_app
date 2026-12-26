@@ -8,7 +8,7 @@ EstateHub is a local educational application. Property records and photographs a
 - `npm run lint` passed for the client and server.
 - The development server started on port 5180 and initializes 30 fictional listings across 29 Bengaluru neighbourhoods in SQLite.
 - Manual API requests returned separate results for `transaction=buy` (18 listings) and `transaction=rent` (12 listings). Existing untouched demo rental prices are corrected once during startup; customized prices are preserved.
-- Automated API/database tests are not present in this checkout. Authentication, authorization, CRUD, persistence and moderation workflows need regression coverage.
+- Automated API tests cover purchase and rental ceilings on a fresh catalogue and check that re-seeding preserves existing prices. Authentication, authorization, CRUD, persistence and moderation workflows need regression coverage.
 - Browser walkthroughs, mobile layout, production serving and dependency audits have not been rechecked after restoring the API and server.
 
 The build reports React Router `use client` module directive warnings. The project uses browser-rendered routes and does not use React Server Components.
@@ -16,8 +16,7 @@ The build reports React Router `use client` module directive warnings. The proje
 ## Local checks
 
 ```sh
-npm run lint
-npm run build
+npm run check
 npm run format:check
 ```
 

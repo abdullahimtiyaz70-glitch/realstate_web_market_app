@@ -8,8 +8,9 @@
     "build": "tsc --noEmit && vite build --config vite.config.ts",
     "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "seed": "node --env-file-if-exists=.env --import tsx server/seed-cli.ts",
-    "lint": "eslint client server",
-    "check": "npm run lint && npm run build",
+    "lint": "eslint client server tests",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run lint && npm test && npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

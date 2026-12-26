@@ -56,7 +56,7 @@ const names = [
   'Riverside Garden Home',
   'Cityline Residences',
   'The Poolside Retreat',
-  'Morning Light Apartment',
+  'Morning Light Plot',
   'Maplewood Villa',
   'Parkside Terraces',
   'Bengaluru Garden Plot',
@@ -77,6 +77,16 @@ const names = [
   'Cypress Grove Villa',
   'New Chapter Apartments',
 ];
+// These examples apply only when creating a fresh demo catalogue.
+const starterListings = new Map([
+  ['Quiet Corner Plot', { price: 200_000, photos: ['garden.jpg', 'land.jpg', 'building.jpg'] }],
+  ['Morning Light Plot', { price: 300_000, photos: ['land.jpg', 'garden.jpg', 'house.jpg'] }],
+  [
+    'Cedar Park Apartment',
+    { price: 15_000, photos: ['living.jpg', 'apartment.jpg', 'interior.jpg'] },
+  ],
+  ['Parkside Terraces', { price: 20_000, photos: ['interior.jpg', 'building.jpg', 'living.jpg'] }],
+]);
 const descriptions = [
   'A bright, thoughtfully planned home with welcoming living spaces, natural light and convenient access to everyday essentials.',
   'An inviting property in a leafy community, with generous rooms, practical finishes and space to make your own.',
@@ -159,12 +169,14 @@ export function seedDatabase() {
             : type === 'Commercial'
               ? 14500000
               : 8800000;
-      const price =
+      const standardPrice =
         transaction === 'rent'
           ? 30000 + (index % 7) * 10000
           : Math.round((base + (index % 7) * (type === 'Commercial' ? 1600000 : 950000)) / 1000) *
             1000;
-      const image = photos[index % photos.length];
+      const starter = starterListings.get(names[index]);
+      const gallery =
+        starter?.photos ?? [0, 2, 4].map((offset) => photos[(index + offset) % photos.length]);
       insert.run(
         index + 1,
         names[index],
@@ -172,7 +184,7 @@ export function seedDatabase() {
         `${location}, Bengaluru`,
         type,
         transaction,
-        price,
+        starter?.price ?? standardPrice,
         type === 'Plot' || type === 'Commercial' ? 0 : 2 + (index % 3),
         type === 'Plot' ? 0 : 1 + (index % 3),
         900 + (index % 9) * 210,
@@ -183,11 +195,7 @@ export function seedDatabase() {
           'Natural light',
           ...(index % 2 ? ['Community garden'] : []),
         ]),
-        JSON.stringify([
-          `/images/${image}`,
-          `/images/${photos[(index + 2) % photos.length]}`,
-          `/images/${photos[(index + 4) % photos.length]}`,
-        ]),
+        JSON.stringify(gallery.map((photo) => `/images/${photo}`)),
         index < 6 ? 1 : 0,
       );
     }
