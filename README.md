@@ -13,6 +13,8 @@ npm run dev
 
 Open **http://localhost:5180**. The application creates `data/estatehub.sqlite`, demo accounts, and 30 fictional properties across 29 Bengaluru neighbourhoods on first launch. Photos and fonts work without external network requests after installation.
 
+On a fresh database, try **Buy a property** with a ₹3,00,000 ceiling to see two plots, or **Rent a property** with a ₹20,000 monthly ceiling to see two apartments. Use **All filters** to enter an exact range. Existing databases keep their listing prices.
+
 ## Try each role
 
 Use the **Seeker**, **Provider**, or **Admin** demo buttons in the sign-in dialog, or enter these credentials. All three demo accounts use **`EstateHub123!`**.
@@ -40,15 +42,14 @@ Public registration supports seeker and provider accounts. Administrator privile
 | Command                | Purpose                                                                      |
 | ---------------------- | ---------------------------------------------------------------------------- |
 | `npm run dev`          | Express API and Vite development interface on port 5180                      |
-| `npm run build`        | Type-check client/server and compile frontend to `dist/`                     |
+| `npm run build`        | Type-check client/server/tests and compile frontend to `dist/`               |
 | `npm start`            | Serve compiled frontend and API together; run the build first                |
 | `npm run seed`         | Initialise demo data without overwriting edits or restoring deleted listings |
+| `npm test`             | Test budget filters and re-seeding against a temporary SQLite database       |
 | `npm run lint`         | Check TypeScript/React source with ESLint                                    |
 | `npm run format`       | Format source and documentation with Prettier                                |
 | `npm run format:check` | Check formatting without changes                                             |
-| `npm run check`        | Lint and build                                                               |
-
-Automated API tests are not included in this checkout yet. The `check` command runs linting and a production build.
+| `npm run check`        | Lint, run tests and build                                                    |
 
 ## Project layout
 
@@ -57,7 +58,7 @@ client/                React pages, shared UI, account/store context, styles
 server/                Express routes, security helpers, SQLite schema and seed
 public/images/         Bundled illustrative property photography
 docs/                  Requirements mapping, API reference, asset credits
-.github/workflows/     Automated lint/build/format checks
+.github/workflows/     Automated lint/test/build/format checks
 data/                  Generated SQLite database (ignored)
 dist/                  Generated frontend build (ignored)
 ```
